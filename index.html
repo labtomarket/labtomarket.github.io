@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab to Market</title>
-<meta name="claude:search" content="A website for Lab to Market (L2M.), which follows life-science breakthroughs from the lab to the market. A dark hero shows an animated five-stage pipeline from discovery to market; every story below is placed on that pipeline, with filters, search and sources. Similar to a media brand or newsletter homepage.">
+<meta name="claude:search" content="A website for Lab to Market (L2M.), which follows life-science breakthroughs from the lab to the market. A dark hero shows a five-stage pipeline where a dot stops at each stage in turn; below are three stacking cards for what it covers and a filterable list of stories, each placed on the pipeline with its sources. Similar to a media brand or newsletter homepage.">
 <meta name="description" content="Lab to Market (L2M.) follows life-science breakthroughs from the lab to the market: what got discovered, who's paying for it, and where it's heading. Every source linked.">
 <meta property="og:title" content="Lab to Market">
 <meta property="og:description" content="Following life-science breakthroughs from the lab to the market. Every source linked.">
@@ -17,80 +17,81 @@
 <body>
 
 <header class="nav">
-  <a class="logo" href="#top">L2M</a>
+  <a class="logo" href="#top">L2M<span class="dot-g">.</span></a>
   <nav>
-    <a href="#stories">Stories</a>
     <a href="#cover">What we cover</a>
-    <a class="pill" href="https://www.instagram.com/labtomarket.bio/" target="_blank" rel="noopener">Follow <span class="arr">↗</span></a>
+    <a href="#stories">Stories</a>
+    <a class="follow" href="https://www.instagram.com/labtomarket.bio/" target="_blank" rel="noopener">Follow ↗</a>
   </nav>
 </header>
 
 <main id="top">
   <section class="hero">
-    <div class="hero-card">
-      <div class="hero-text">
-        <h1 class="rise"><span>From lab</span> <span>to market<i>✱</i></span></h1>
-        <p class="lede">Every breakthrough in life sciences has to travel from a lab bench to a patient, and money decides how far it gets. L2M. follows that journey across biotech, pharma, medtech, nutraceuticals and synthetic biology, with every source linked.</p>
+    <div class="hero-in">
+      <div class="rise">
+        <h1>From lab to market<span class="dot-g">.</span></h1>
+        <p class="lede">Every breakthrough in life sciences has to travel from a lab bench to a patient, and money decides how far it gets. We follow that journey across biotech, pharma, medtech and nutraceuticals, with every source linked.</p>
         <div class="cta">
-          <a class="btn" href="#stories">Explore the stories <span class="arr">↓</span></a>
-          <a class="btn ghost" href="https://www.instagram.com/labtomarket.bio/" target="_blank" rel="noopener">Follow along ↗</a>
+          <a class="btn" href="#stories">Explore the stories <span>↓</span></a>
+          <a class="link" href="https://www.instagram.com/labtomarket.bio/" target="_blank" rel="noopener">Follow on Instagram ↗</a>
         </div>
       </div>
-      <ol class="pipe" aria-label="The five stages from lab to market">
+      <ol class="pipe" id="pipe" aria-label="The five stages from lab to market">
         <li><b>Discovery</b><span>A lab finds something that works</span></li>
-        <li><b>Trials</b><span>Phase 1 to 3: years, thousands of patients</span></li>
-        <li><b>Approval</b><span>FDA, EMA or CDSCO says yes</span></li>
+        <li><b>Trials</b><span>Years of testing in patients</span></li>
+        <li><b>Approval</b><span>A regulator says yes</span></li>
         <li class="money"><b>The deal</b><span>Someone pays to own it</span></li>
         <li><b>Market</b><span>It reaches patients, at a price</span></li>
       </ol>
     </div>
-    <div class="ticker" aria-label="Sectors covered">
+    <div class="ticker" aria-label="Topics covered">
       <div class="track">
-        <span>Biotech</span><span>Pharma</span><span>MedTech</span><span>Nutraceuticals</span><span>Synthetic biology</span><span>Deals &amp; funding</span><span>Approvals</span><span>India</span>
-        <span aria-hidden="true">Biotech</span><span aria-hidden="true">Pharma</span><span aria-hidden="true">MedTech</span><span aria-hidden="true">Nutraceuticals</span><span aria-hidden="true">Synthetic biology</span><span aria-hidden="true">Deals &amp; funding</span><span aria-hidden="true">Approvals</span><span aria-hidden="true">India</span>
+        <span>Biotechnology</span><span>Pharmaceuticals</span><span>Medical devices</span><span>Diagnostics</span><span>Nutraceuticals</span><span>Venture funding</span><span>Clinical development</span><span>Regulatory approvals</span><span>Mergers &amp; acquisitions</span><span>Market access &amp; pricing</span>
+        <span aria-hidden="true">Biotechnology</span><span aria-hidden="true">Pharmaceuticals</span><span aria-hidden="true">Medical devices</span><span aria-hidden="true">Diagnostics</span><span aria-hidden="true">Nutraceuticals</span><span aria-hidden="true">Venture funding</span><span aria-hidden="true">Clinical development</span><span aria-hidden="true">Regulatory approvals</span><span aria-hidden="true">Mergers &amp; acquisitions</span><span aria-hidden="true">Market access &amp; pricing</span>
       </div>
     </div>
   </section>
 
   <section class="band pillars" id="cover">
     <h2>What we cover</h2>
+    <p class="sub">Three kinds of stories, each tied to a part of the journey.</p>
     <div class="stack-cards">
       <article class="pcard news">
         <div><h3>The News</h3><p>What just happened in deals, approvals, funding, trials and products, and who wins or loses.</p></div>
-        <p class="where">Any stage of the pipeline</p>
+        <div class="cover"><div class="trk hop"><i></i><i></i><i></i><i></i><i></i></div><small>Whichever stage the news breaks at</small></div>
       </article>
       <article class="pcard wild">
         <div><h3>Wild Bets</h3><p>Startups building things that sound impossible. What they make, how it works, who's funding it, and what has to be true for it to work.</p></div>
-        <p class="where">Discovery and trials</p>
+        <div class="cover"><div class="trk"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><small>Early: discovery and trials</small></div>
       </article>
       <article class="pcard how">
         <div><h3>How It Works</h3><p>The business of life sciences, explained: funding rounds, trials, approvals, deal terms, patents and pricing.</p></div>
-        <p class="where">The whole pipeline</p>
+        <div class="cover"><div class="trk"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><small>The whole journey, end to end</small></div>
       </article>
     </div>
   </section>
 
   <section class="band posts" id="stories">
     <div class="posts-head">
-      <h2>Stories on the pipeline</h2>
-      <p>Each story is placed where it sits between lab and market, with its sources.</p>
+      <h2>Stories</h2>
+      <p>Each one is placed where it sits between lab and market. Open any story for its sources.</p>
     </div>
     <div class="tools">
       <label class="search"><span class="sr">Search stories</span>
         <input id="q" type="search" placeholder="Search companies, drugs, terms" autocomplete="off">
       </label>
-      <div class="chips" id="chips" role="group" aria-label="Filter by pillar">
+      <div class="chips" id="chips" role="group" aria-label="Filter by kind">
         <button data-p="all" aria-pressed="true">All</button>
         <button data-p="news" aria-pressed="false">The News</button>
         <button data-p="wild" aria-pressed="false">Wild Bets</button>
         <button data-p="how" aria-pressed="false">How It Works</button>
       </div>
       <div class="chips" id="stages" role="group" aria-label="Filter by stage">
-        <button data-s="all" aria-pressed="true">Every stage</button>
+        <button data-s="all" aria-pressed="true">Any stage</button>
         <button data-s="1" aria-pressed="false">Discovery</button>
         <button data-s="2" aria-pressed="false">Trials</button>
         <button data-s="3" aria-pressed="false">Approval</button>
-        <button data-s="4" aria-pressed="false">The deal</button>
+        <button data-s="4" aria-pressed="false">Deal</button>
         <button data-s="5" aria-pressed="false">Market</button>
       </div>
     </div>
@@ -98,19 +99,26 @@
     <p class="empty" id="empty" hidden>No stories match that yet.</p>
   </section>
 
-  <section class="band news-letter">
-    <h2>The L2M. weekly brief</h2>
-    <p>The week's biggest stories, one wild startup and one term explained, in your inbox. Launching in 2027.</p>
-    <a class="btn" href="https://www.instagram.com/labtomarket.bio/" target="_blank" rel="noopener">Follow for updates <span class="arr">↗</span></a>
+  <section class="band brief">
+    <div class="brief-in">
+      <h2>The L2M<span class="dot-g">.</span> weekly brief</h2>
+      <div>
+        <p>The week's biggest stories, one wild startup and one term explained, in your inbox. Launching in 2027.</p>
+        <a class="btn" href="https://www.instagram.com/labtomarket.bio/" target="_blank" rel="noopener">Get notified on Instagram ↗</a>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer class="foot">
-  <p class="big">L2M<i>.</i></p>
-  <div class="foot-row">
-    <p>Not medical or investment advice. Every claim links to its source.</p>
-    <p>Follow: <a href="https://www.instagram.com/labtomarket.bio/" target="_blank" rel="noopener">Instagram</a></p>
-    <p>© <span id="yr">2026</span> Lab to Market</p>
+  <div class="foot-in">
+    <p class="big">L2M<span class="dot-g">.</span></p>
+    <div class="foot-row">
+      <p>Lab to Market</p>
+      <p><a href="https://www.instagram.com/labtomarket.bio/" target="_blank" rel="noopener">Instagram</a></p>
+      <p>© <span id="yr">2026</span></p>
+    </div>
+    <p class="fine">For information only. Not medical or investment advice. Every claim links to its source.</p>
   </div>
 </footer>
 
