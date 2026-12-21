@@ -59,19 +59,17 @@
   const track = n => `<div class="trk" role="img" aria-label="Stage ${n} of 5: ${esc(stages[n - 1] || "")}">${
     stages.map((s, i) => `<i class="${i < n ? "on" : ""}${i === 3 ? " deal" : ""}"></i>`).join("")}</div>`;
 
+  // One story = one row: stage on the left, the story in the middle, kind and status on the right
   const card = p => {
     const date = when(p.date);
+    const title = p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title);
+    const src = p.sources.length ? `<details class="src"><summary>Sources</summary><ul>${p.sources.map(([n, u]) =>
+      `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>` : esc(n)}</li>`).join("")}</ul></details>` : "";
     return `
-    <article class="post">
-      <div class="meta"><span class="${date ? "" : "soon"}">${date ? esc(date) : "Coming soon"}</span><span class="stg${p.stage === 4 ? " deal" : ""}">${esc(stages[p.stage - 1] || "")}</span></div>
-      ${track(p.stage)}
-      <h3>${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</h3>
-      <p class="blurb">${esc(p.blurb)}</p>
-      <div class="foot-card">
-        <span class="pil ${esc(p.pillar)}">${esc(pillars[p.pillar] || p.pillar)}</span>
-        ${p.sources.length ? `<details class="src"><summary>Sources (${p.sources.length})</summary><ul>${p.sources.map(([n, u]) =>
-          `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>` : esc(n)}</li>`).join("")}</ul></details>` : ""}
-      </div>
+    <article class="row">
+      <div class="r-stage"><span class="stg${p.stage === 4 ? " deal" : ""}">${esc(stages[p.stage - 1] || "")}</span>${track(p.stage)}</div>
+      <div class="r-main"><h3>${title}</h3><p class="blurb">${esc(p.blurb)}</p>${src}</div>
+      <div class="r-side"><span class="pil ${esc(p.pillar)}">${esc(pillars[p.pillar] || p.pillar)}</span><span class="when">${date ? esc(date) : "Coming soon"}</span></div>
     </article>`;
   };
 
